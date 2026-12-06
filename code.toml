@@ -1,0 +1,26 @@
+[project]
+name = "memory-city"
+version = "3.1.0"
+description = "Memory City: Chemical + Conceptual + Translation + Repos in one engine"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.40",
+    "peft>=0.10",
+    "adapter-transformers>=3.2",
+    "torch>=2.0",
+]
+fsrs = [
+    "py-fsrs>=0.5",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

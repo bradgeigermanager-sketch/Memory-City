@@ -1,0 +1,7 @@
+numpy>=1.26
+# Optional — code falls back to pure-Python if these are missing:
+# transformers>=4.40
+# peft>=0.10
+# adapter-transformers>=3.2
+# torch>=2.0
+# py-fsrs>=0.5

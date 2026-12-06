@@ -1,0 +1,3 @@
+python -c "from src.core.types import Engram, Player; e=Engram(fact='Test'); print(e.alignment, e.echo_strength)"
+python -c "from src.chemical.synapse import Synapse, weld; s=Synapse(); s=weld(s, glutamate=80, depolarization=0.8, dopamine=80); print(f'AMPA={s.ampa_count:.1f}, Ca2+={s.ca2:.1f}')"
+python -c "from src.conceptual.narrative import Schema; s=Schema(name='Birthday', expected_details=['clown','crying']); print(s.fill_gaps(['clown']))"

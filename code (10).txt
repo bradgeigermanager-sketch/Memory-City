@@ -1,0 +1,86 @@
+memory-city/
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+├── main.py                          ← Run full game Q1-Q8
+├── src/
+│   ├── __init__.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── types.py                 ← FIXED in Part 8: Adapter.train() +0.02 therapy
+│   ├── chemical/
+│   │   ├── __init__.py
+│   │   ├── synapse.py
+│   │   ├── modulators.py
+│   │   └── structures.py
+│   ├── conceptual/
+│   │   ├── __init__.py
+│   │   ├── memory_types.py
+│   │   ├── narrative.py
+│   │   └── metacognition.py
+│   ├── stages/
+│   │   ├── __init__.py
+│   │   ├── stage1_intake.py
+│   │   ├── stage2_workbench.py
+│   │   ├── stage3_welding.py
+│   │   ├── stage4_transfer.py
+│   │   └── stage5_reassembly.py
+│   ├── bridges/
+│   │   ├── __init__.py
+│   │   └── bridges.py
+│   ├── loops/
+│   │   ├── __init__.py
+│   │   ├── loop_dopamine.py
+│   │   ├── loop_stress.py
+│   │   ├── loop_emotion.py
+│   │   ├── loop_source.py
+│   │   └── interactions.py
+│   ├── glitches/
+│   │   ├── __init__.py
+│   │   ├── creativity.py
+│   │   ├── misinformation.py
+│   │   ├── collective.py
+│   │   ├── suggestibility.py
+│   │   ├── aging.py
+│   │   ├── disorders.py
+│   │   └── sleep_mood.py
+│   ├── fixes/
+│   │   ├── __init__.py
+│   │   └── fixes.py
+│   ├── translation/
+│   │   ├── __init__.py
+│   │   ├── translation_engine.py
+│   │   ├── train_adapter.py
+│   │   ├── hf_translation.py
+│   │   └── adapter_hub.py
+│   ├── integration/
+│   │   ├── __init__.py
+│   │   ├── connectors.py
+│   │   ├── glue_converters.py
+│   │   ├── fsrs_to_minerva.py
+│   │   ├── cogmem_to_beliefsim.py
+│   │   ├── minerva_to_beliefsim.py
+│   │   ├── fsrs_to_translation.py
+│   │   ├── collective.py
+│   │   └── unified_engine.py
+│   ├── quests/
+│   │   ├── __init__.py
+│   │   ├── quest1_birthday.py
+│   │   ├── quest2_keys.py
+│   │   ├── quest3_exam.py
+│   │   ├── quest4_trauma.py     ← FIXED in Part 8: Remove hack, use +0.02 train()
+│   │   ├── quest5_collective.py
+│   │   ├── quest6_aging.py
+│   │   ├── quest7_child.py
+│   │   └── quest8_deepfake.py
+│   ├── tech_tree/
+│   │   ├── __init__.py
+│   │   └── tech_tree.py
+│   └── engine/
+│       ├── __init__.py
+│       ├── game.py
+│       ├── dashboard.py
+│       └── simulator.py
+└── tests/
+    ├── __init__.py
+    └── test_all.py

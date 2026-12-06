@@ -1,0 +1,8 @@
+Part 1: Scaffold + Core Types + Chemical + Conceptual  ← THIS PART
+Part 2: Stages 1-5 (FSRS + MINERVA 2 built-in)
+Part 3: Bridges + Loops
+Part 4: Glitches + Fixes
+Part 5: Translation Layer (Transformers + Adapters)
+Part 6: Integration Layer (Repo Glue)
+Part 7: Quests Q1-Q8
+Part 8: Tech Tree + Engine + Dashboard + Tests
