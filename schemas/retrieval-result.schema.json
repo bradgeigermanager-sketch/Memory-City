@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/retrieval-result.schema.json",
+  "title": "RetrievalResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["retrievalId", "query", "candidateEngramIds", "retrievedAt", "retrievalMethod", "modelVersion"],
+  "properties": {
+    "retrievalId": {"type": "string", "format": "uuid"},
+    "query": {"type": "string"},
+    "candidateEngramIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "selectedEngramId": {"type": ["string", "null"], "format": "uuid"},
+    "retrievedVersionId": {"type": ["string", "null"], "format": "uuid"},
+    "retrievedAt": {"type": "string", "format": "date-time"},
+    "retrievalMethod": {"type": "string", "minLength": 1},
+    "modelVersion": {"type": "string", "minLength": 1},
+    "retrievalScore": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "uncertainty": {"type": "object"},
+    "extensions": {"type": "object"}
+  }
+}
