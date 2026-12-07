@@ -25,6 +25,10 @@
       "then": {"required": ["retrievalScoreType"]}
     },
     {
+      "if": {"properties": {"retrievalScoreType": {"type": "string"}}, "required": ["retrievalScoreType"]},
+      "then": {"properties": {"retrievalScore": {"type": "number"}}}
+    },
+    {
       "if": {"properties": {"retrievalScoreType": {"const": "probability"}}, "required": ["retrievalScoreType"]},
       "then": {"properties": {"retrievalScore": {"type": "number", "minimum": 0, "maximum": 1}}}
     }
