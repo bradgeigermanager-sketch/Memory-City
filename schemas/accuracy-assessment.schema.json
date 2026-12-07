@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/accuracy-assessment.schema.json",
+  "title": "AccuracyAssessment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assessmentId", "engramId", "assessedAt", "assessor", "method", "verificationStatus"],
+  "properties": {
+    "assessmentId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "assessedAt": {"type": "string", "format": "date-time"},
+    "assessor": {"type": "string", "minLength": 1},
+    "method": {"type": "string", "minLength": 1},
+    "verificationStatus": {"$ref": "memory-city-core.schema.json#/$defs/VerificationStatus"},
+    "accuracyScore": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "accuracyScoreType": {
+      "type": ["string", "null"],
+      "enum": ["estimated_probability", "rubric_normalized", "expert_rating_normalized", "empirical_proportion", null]
+    },
+    "evidenceIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"verificationStatus": {"const": "unknown"}}, "required": ["verificationStatus"]},
+      "then": {"properties": {"accuracyScore": {"type": "null"}, "accuracyScoreType": {"type": "null"}}}
+    },
+    {
+      "if": {"properties": {"accuracyScore": {"type": "number"}}, "required": ["accuracyScore"]},
+      "then": {"required": ["accuracyScoreType"]}
+    }
+  ]
+}
