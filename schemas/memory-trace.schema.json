@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/memory-trace.schema.json",
+  "title": "MemoryTrace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["traceId", "engramId", "representationType", "encodingMethod", "encodingVersion", "featureData"],
+  "properties": {
+    "traceId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "representationType": {"type": "string", "minLength": 1},
+    "encodingMethod": {"type": "string", "minLength": 1},
+    "encodingVersion": {"type": "string", "minLength": 1},
+    "featureData": {"type": "object"},
+    "metadata": {"type": "object"},
+    "extensions": {"type": "object"}
+  }
+}
