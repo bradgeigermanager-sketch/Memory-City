@@ -26,6 +26,10 @@
     {
       "if": {"properties": {"accuracyScore": {"type": "number"}}, "required": ["accuracyScore"]},
       "then": {"required": ["accuracyScoreType"]}
+    },
+    {
+      "if": {"properties": {"accuracyScoreType": {"type": "string"}}, "required": ["accuracyScoreType"]},
+      "then": {"properties": {"accuracyScore": {"type": "number"}}}
     }
   ]
 }
