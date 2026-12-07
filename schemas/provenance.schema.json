@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/provenance.schema.json",
+  "title": "ProvenanceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provenanceId", "engramId", "sourceType", "acquisitionMethod", "acquiredAt", "recordedAt"],
+  "properties": {
+    "provenanceId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "sourceType": {"type": "string", "enum": ["direct_observation", "sensor", "document", "image", "audio", "video", "human_report", "machine_generated", "inference", "reconstruction", "imagined", "dream", "unknown"]},
+    "acquisitionMethod": {"type": "string", "minLength": 1},
+    "acquiredAt": {"type": "string", "format": "date-time"},
+    "recordedAt": {"type": "string", "format": "date-time"},
+    "sourceId": {"type": ["string", "null"], "format": "uuid"},
+    "sourceVersionId": {"type": ["string", "null"], "format": "uuid"},
+    "originalReference": {"type": ["string", "null"]},
+    "lineageSourceIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "extensions": {"type": "object"}
+  },
+  "if": {"properties": {"sourceVersionId": {"type": "string"}}, "required": ["sourceVersionId"]},
+  "then": {"properties": {"sourceId": {"type": "string", "format": "uuid"}}}
+}
