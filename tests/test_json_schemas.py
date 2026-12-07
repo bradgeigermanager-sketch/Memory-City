@@ -4,20 +4,26 @@ from uuid import uuid4
 
 import pytest
 
-jsonschema = pytest.importorskip("jsonschema")
+pytest.importorskip("jsonschema")
 from jsonschema import Draft202012Validator, FormatChecker
 
 SCHEMA_DIR = Path(__file__).parents[1] / "schemas"
 
+
 def schema(name):
     return json.loads((SCHEMA_DIR / name).read_text(encoding="utf-8"))
+
 
 def validator(name):
     return Draft202012Validator(schema(name), format_checker=FormatChecker())
 
+
 def test_all_schema_files_are_valid_draft_2020_12():
     for path in SCHEMA_DIR.glob("*.schema.json"):
-        Draft202012Validator.check_schema(json.loads(path.read_text(encoding="utf-8")))
+        Draft202012Validator.check_schema(
+            json.loads(path.read_text(encoding="utf-8"))
+        )
+
 
 def test_source_record_validates_and_rejects_unknown_source_type():
     validate = validator("source-record.schema.json")
@@ -27,6 +33,7 @@ def test_source_record_validates_and_rejects_unknown_source_type():
     }
     assert validate.is_valid(record)
     assert not validate.is_valid({**record, "sourceType": "unclassified_magic"})
+
 
 def test_accuracy_score_requires_declared_semantics():
     validate = validator("accuracy-assessment.schema.json")
@@ -45,6 +52,7 @@ def test_accuracy_score_requires_declared_semantics():
         "accuracyScoreType": "estimated_probability",
     })
 
+
 def test_evidence_schema_preserves_derivative_source_lineage():
     validate = validator("evidence.schema.json")
     evidence = {
@@ -55,14 +63,19 @@ def test_evidence_schema_preserves_derivative_source_lineage():
     }
     assert validate.is_valid(evidence)
 
-def test_retrieval_score_is_not_required_or_misrepresented_as_accuracy():
+
+def test_retrieval_score_type_controls_probability_bounds():
     validate = validator("retrieval-result.schema.json")
     record = {
         "retrievalId": str(uuid4()), "query": "example query",
         "candidateEngramIds": [str(uuid4())],
         "retrievedAt": "2026-12-06T12:00:00Z",
         "retrievalMethod": "baseline", "modelVersion": "0.1",
-        "retrievalScore": 0.7,
+        "retrievalScore": 12.75, "retrievalScoreType": "similarity",
     }
     assert validate.is_valid(record)
-    assert not validate.is_valid({**record, "retrievalScore": 1.2})
+    probability = {**record, "retrievalScore": 0.7, "retrievalScoreType": "probability"}
+    assert validate.is_valid(probability)
+    assert not validate.is_valid({
+        **probability, "retrievalScore": 1.2,
+    })
