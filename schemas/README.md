@@ -5,6 +5,7 @@ These contracts use JSON Schema Draft 2020-12.
 ## Schema inventory
 
 - memory-city-core.schema.json: shared vocabulary and reusable definitions.
+- serialization-envelope.schema.json: versioned interchange wrapper.
 - engram.schema.json and engram-version.schema.json: stable memory identity and immutable content versions.
 - source-record.schema.json, source-version.schema.json, and source-relationship.schema.json: source identity, captured snapshots, and source lineage.
 - provenance.schema.json: acquisition history.
@@ -23,7 +24,9 @@ A SourceRecord identifies a source. A SourceVersion identifies a particular capt
 
 An AccuracyAssessment score is optional. If present, its accuracyScoreType is mandatory. estimated_probability, rubric_normalized, expert_rating_normalized, and empirical_proportion have different interpretations and must not be interchanged.
 
-A RetrievalResult score describes the behavior of a retrieval model. It is not an accuracy score.
+A RetrievalResult score is model-specific and may be a ranking or similarity score. It is not constrained to a probability range and is not an accuracy score.
+
+The serialization envelope carries objectType and schemaVersion around an object's serialized data. This permits object schemas to evolve independently from the software release.
 
 ## Validation boundaries
 
