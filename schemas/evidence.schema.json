@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/evidence.schema.json",
+  "title": "EvidenceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidenceId", "evidenceType", "collectedAt"],
+  "properties": {
+    "evidenceId": {"type": "string", "format": "uuid"},
+    "evidenceType": {"type": "string", "minLength": 1},
+    "collectedAt": {"type": "string", "format": "date-time"},
+    "sourceId": {"type": ["string", "null"], "format": "uuid"},
+    "sourceVersionId": {"type": ["string", "null"], "format": "uuid"},
+    "contentReference": {"type": ["string", "null"]},
+    "independenceGroup": {"type": ["string", "null"]},
+    "supportsEngramIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "contradictsEngramIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "derivedFromEvidenceIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "extensions": {"type": "object"}
+  }
+}
