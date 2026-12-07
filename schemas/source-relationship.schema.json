@@ -14,11 +14,8 @@
       "enum": ["derived_from", "copies", "quotes", "summarizes", "translates", "mirrors", "independent_of", "related"]
     },
     "createdAt": {"type": "string", "format": "date-time"},
-    "evidenceReference": {"type": ["string", "null"]}
+    "evidenceReference": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
   },
-  "not": {
-    "properties": {
-      "sourceId": {"const": {"$data": "1/targetSourceId"}}
-    }
-  }
+  "description": "Self-links are rejected by the Python domain model and persistence integrity checks."
 }
