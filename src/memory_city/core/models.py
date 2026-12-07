@@ -9,7 +9,8 @@ from memory_city.core.enums import (
     SourceRelationshipType, SourceType, VerificationStatus,
 )
 from memory_city.core.validation import (
-    freeze_json_object, require_aware_datetime, require_probability,
+    freeze_json_object, require_aware_datetime, require_finite_number,
+    require_probability,
 )
 
 
@@ -41,7 +42,7 @@ class EngramVersion:
     extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
-        if isinstance(self.version_number, bool) or self.version_number < 1:
+        if isinstance(self.version_number, bool) or not isinstance(self.version_number, int) or self.version_number < 1:
             raise ValueError("version_number must be a positive integer")
         if not self.change_reason.strip():
             raise ValueError("change_reason cannot be empty")
@@ -191,6 +192,8 @@ class MemoryEvent:
 
     def __post_init__(self):
         require_aware_datetime(self.timestamp, "timestamp")
+        if not self.actor.strip():
+            raise ValueError("actor cannot be empty")
         object.__setattr__(self, "context", freeze_json_object(self.context))
         object.__setattr__(self, "input_references", tuple(self.input_references))
         object.__setattr__(self, "output_references", tuple(self.output_references))
@@ -211,7 +214,8 @@ class RetrievalResult:
 
     def __post_init__(self):
         require_aware_datetime(self.retrieved_at, "retrieved_at")
-        require_probability(self.retrieval_score, "retrieval_score")
+        # Similarity/ranking scores are model-specific and need not be probabilities.
+        require_finite_number(self.retrieval_score, "retrieval_score")
         candidates = tuple(self.candidate_engram_ids)
         if self.selected_engram_id is not None and self.selected_engram_id not in candidates:
             raise ValueError("selected_engram_id must be included in candidate_engram_ids")
