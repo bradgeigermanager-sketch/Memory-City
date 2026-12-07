@@ -13,13 +13,19 @@ def require_aware_datetime(value: datetime, field_name: str) -> None:
         raise ValueError(f"{field_name} must be timezone-aware")
 
 
-def require_probability(value: float | None, field_name: str) -> None:
+def require_finite_number(value: float | int | None, field_name: str) -> None:
     if value is None:
         return
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError(f"{field_name} must be numeric or None")
-    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
-        raise ValueError(f"{field_name} must be finite and between 0 and 1")
+    if not math.isfinite(value):
+        raise ValueError(f"{field_name} must be finite")
+
+
+def require_probability(value: float | None, field_name: str) -> None:
+    require_finite_number(value, field_name)
+    if value is not None and not 0.0 <= value <= 1.0:
+        raise ValueError(f"{field_name} must be between 0 and 1")
 
 
 def freeze_json(value: Any) -> Any:
