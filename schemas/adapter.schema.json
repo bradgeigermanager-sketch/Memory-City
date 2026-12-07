@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/adapter.schema.json",
+  "title": "Adapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["adapterId", "name", "adapterType", "version", "inputSchema", "outputSchema", "transformationMethod"],
+  "properties": {
+    "adapterId": {"type": "string", "format": "uuid"},
+    "name": {"type": "string", "minLength": 1},
+    "adapterType": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "inputSchema": {"type": "object"},
+    "outputSchema": {"type": "object"},
+    "transformationMethod": {"type": "string", "minLength": 1},
+    "parameters": {"type": "object"},
+    "extensions": {"type": "object"}
+  }
+}
