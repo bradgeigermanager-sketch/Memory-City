@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/memory-event.schema.json",
+  "title": "MemoryEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "engramId", "eventType", "timestamp", "actor", "context"],
+  "properties": {
+    "eventId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "eventType": {"type": "string", "enum": ["created", "encoded", "retrieved", "reconstructed", "reinterpreted", "verified", "disputed", "corrected", "consolidated", "reconsolidated", "superseded", "archived"]},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "actor": {"type": "string", "minLength": 1},
+    "context": {"type": "object"},
+    "inputReferences": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "outputReferences": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "previousEventId": {"type": ["string", "null"], "format": "uuid"},
+    "extensions": {"type": "object"}
+  }
+}
