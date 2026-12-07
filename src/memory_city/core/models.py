@@ -6,7 +6,7 @@ from uuid import UUID
 
 from memory_city.core.enums import (
     AccuracyScoreType, EngramStatus, MemoryEventType, RelationshipType,
-    SourceRelationshipType, SourceType, VerificationStatus,
+    RetrievalScoreType, SourceRelationshipType, SourceType, VerificationStatus,
 )
 from memory_city.core.validation import (
     freeze_json_object, require_aware_datetime, require_finite_number,
@@ -208,14 +208,20 @@ class RetrievalResult:
     retrieval_method: str
     model_version: str
     retrieval_score: float | None = None
+    retrieval_score_type: RetrievalScoreType | None = None
     selected_engram_id: UUID | None = None
     retrieved_version_id: UUID | None = None
     uncertainty: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.retrieved_at, "retrieved_at")
-        # Similarity/ranking scores are model-specific and need not be probabilities.
         require_finite_number(self.retrieval_score, "retrieval_score")
+        if self.retrieval_score is None and self.retrieval_score_type is not None:
+            raise ValueError("retrieval_score_type requires retrieval_score")
+        if self.retrieval_score is not None and self.retrieval_score_type is None:
+            raise ValueError("A retrieval score requires an explicit score type")
+        if self.retrieval_score_type == RetrievalScoreType.PROBABILITY:
+            require_probability(self.retrieval_score, "retrieval_score")
         candidates = tuple(self.candidate_engram_ids)
         if self.selected_engram_id is not None and self.selected_engram_id not in candidates:
             raise ValueError("selected_engram_id must be included in candidate_engram_ids")
