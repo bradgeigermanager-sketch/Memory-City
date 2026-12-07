@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/source-relationship.schema.json",
+  "title": "SourceRelationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relationshipId", "sourceId", "targetSourceId", "relationshipType", "createdAt"],
+  "properties": {
+    "relationshipId": {"type": "string", "format": "uuid"},
+    "sourceId": {"type": "string", "format": "uuid"},
+    "targetSourceId": {"type": "string", "format": "uuid"},
+    "relationshipType": {
+      "type": "string",
+      "enum": ["derived_from", "copies", "quotes", "summarizes", "translates", "mirrors", "independent_of", "related"]
+    },
+    "createdAt": {"type": "string", "format": "date-time"},
+    "evidenceReference": {"type": ["string", "null"]}
+  },
+  "not": {
+    "properties": {
+      "sourceId": {"const": {"$data": "1/targetSourceId"}}
+    }
+  }
+}
