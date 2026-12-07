@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/memory-relationship.schema.json",
+  "title": "MemoryRelationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relationshipId", "sourceEngramId", "targetEngramId", "relationshipType", "createdAt"],
+  "properties": {
+    "relationshipId": {"type": "string", "format": "uuid"},
+    "sourceEngramId": {"type": "string", "format": "uuid"},
+    "targetEngramId": {"type": "string", "format": "uuid"},
+    "relationshipType": {"type": "string", "enum": ["supports", "contradicts", "derived_from", "same_event_as", "similar_to", "caused_by", "part_of", "supersedes", "reinterprets", "corroborates", "competes_with"]},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "evidenceIds": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "extensions": {"type": "object"}
+  }
+}
