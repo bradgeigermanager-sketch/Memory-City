@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/serialization-envelope.schema.json",
+  "title": "SerializationEnvelope",
+  "description": "Versioned wrapper for an individual serialized domain object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objectType", "schemaVersion", "data"],
+  "properties": {
+    "objectType": {"type": "string", "minLength": 1},
+    "schemaVersion": {"type": "string", "minLength": 1},
+    "data": {"type": "object"}
+  }
+}
