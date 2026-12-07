@@ -42,6 +42,15 @@ class AccuracyScoreType(str, Enum):
     EMPIRICAL_PROPORTION = "empirical_proportion"
 
 
+class RetrievalScoreType(str, Enum):
+    SIMILARITY = "similarity"
+    DISTANCE = "distance"
+    RANK = "rank"
+    LOGIT = "logit"
+    PROBABILITY = "probability"
+    MODEL_SPECIFIC = "model_specific"
+
+
 class MemoryEventType(str, Enum):
     CREATED = "created"
     ENCODED = "encoded"
