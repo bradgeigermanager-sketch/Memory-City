@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
-from memory_city.core.validation import require_aware_datetime
+from memory_city.core.validation import require_aware_datetime, require_finite_number
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,7 @@ class FSRSCard:
             raise ValueError("Scheduler name and version are required")
         for name in ("difficulty", "stability"):
             value = getattr(self, name)
+            require_finite_number(value, name)
             if value is not None and value < 0:
                 raise ValueError(f"{name} cannot be negative")
         if self.due_at is not None:
