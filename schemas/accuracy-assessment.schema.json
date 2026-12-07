@@ -11,12 +11,9 @@
     "assessedAt": {"type": "string", "format": "date-time"},
     "assessor": {"type": "string", "minLength": 1},
     "method": {"type": "string", "minLength": 1},
-    "verificationStatus": {"$ref": "memory-city-core.schema.json#/$defs/VerificationStatus"},
+    "verificationStatus": {"type": "string", "enum": ["unknown", "unverified", "partially_verified", "verified", "disputed", "falsified", "not_applicable"]},
     "accuracyScore": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-    "accuracyScoreType": {
-      "type": ["string", "null"],
-      "enum": ["estimated_probability", "rubric_normalized", "expert_rating_normalized", "empirical_proportion", null]
-    },
+    "accuracyScoreType": {"type": ["string", "null"], "enum": ["estimated_probability", "rubric_normalized", "expert_rating_normalized", "empirical_proportion", null]},
     "evidenceIds": {"type": "array", "items": {"type": "string", "format": "uuid"}, "uniqueItems": true},
     "limitations": {"type": "array", "items": {"type": "string"}},
     "extensions": {"type": "object"}
