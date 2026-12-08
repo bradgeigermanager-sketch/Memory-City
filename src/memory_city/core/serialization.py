@@ -36,7 +36,7 @@ def _camel_case(name: str) -> str:
 
 
 def _snake_case(name: str) -> str:
-    return "".join(("_" + char.lower()) if char.isupper() else char for char in name)
+    return "".join(("_" + char.lower()) if char.isupper() else char for char in name).lstrip("_")
 
 
 def to_json_value(value: Any) -> Any:
