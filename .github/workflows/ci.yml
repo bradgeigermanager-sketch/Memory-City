@@ -25,3 +25,23 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Run test suite
         run: python -m pytest
+
+      - name: Build wheel and verify packaged schemas
+        run: |
+          python -m build --wheel
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheel = next(Path("dist").glob("*.whl"))
+          with ZipFile(wheel) as archive:
+              schema_files = [
+                  name for name in archive.namelist()
+                  if ".data/data/share/memory-city/schemas/" in name
+                  and name.endswith(".schema.json")
+              ]
+          assert len(schema_files) >= 10, (
+              f"Expected packaged JSON Schemas, found {len(schema_files)}"
+          )
+          print(f"Verified {len(schema_files)} packaged JSON Schemas in {wheel.name}")
+          PY
