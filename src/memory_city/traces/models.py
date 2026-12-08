@@ -14,7 +14,9 @@ class MemoryTrace:
     encoding_version: str
     feature_data: Mapping[str, Any]
     metadata: Mapping[str, Any] = field(default_factory=dict)
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         object.__setattr__(self, "feature_data", freeze_json_object(self.feature_data))
         object.__setattr__(self, "metadata", freeze_json_object(self.metadata))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
