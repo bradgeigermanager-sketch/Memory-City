@@ -79,3 +79,16 @@ def test_retrieval_score_type_controls_probability_bounds():
     assert not validate.is_valid({
         **probability, "retrievalScore": 1.2,
     })
+
+
+
+def test_numeric_accuracy_score_rejects_null_or_unknown_score_type():
+    validate = validator("accuracy-assessment.schema.json")
+    base = {
+        "assessmentId": str(uuid4()), "engramId": str(uuid4()),
+        "assessedAt": "2026-12-06T12:00:00Z", "assessor": "reviewer",
+        "method": "rubric", "verificationStatus": "partially_verified",
+    }
+    assert not validate.is_valid({**base, "accuracyScore": 0.8, "accuracyScoreType": None})
+    assert not validate.is_valid({**base, "accuracyScore": 0.8, "accuracyScoreType": "unknown"})
+    assert validate.is_valid({**base, "accuracyScore": 0.8, "accuracyScoreType": "rubric_normalized"})
