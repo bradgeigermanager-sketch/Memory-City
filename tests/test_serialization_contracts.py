@@ -3,9 +3,9 @@ from uuid import uuid4
 
 import pytest
 
-from memory_city.core.enums import RetrievalScoreType, SourceType
-from memory_city.core.models import RetrievalResult, SourceRecord
-from memory_city.core.serialization import make_envelope, to_json_value
+from memory_city.core.enums import MemoryEventType, RetrievalScoreType, SourceType
+from memory_city.core.models import MemoryEvent, RetrievalResult, SourceRecord
+from memory_city.core.serialization import from_envelope, from_json_value, make_envelope, to_json_value
 from memory_city.scheduling.fsrs_card import FSRSCard
 
 
@@ -67,3 +67,50 @@ def test_fsrs_parameters_reject_non_finite_values():
             scheduler_name="FSRS", scheduler_version="1",
             difficulty=float("inf"),
         )
+
+
+
+def test_json_round_trip_reconstructs_uuid_enum_and_datetime():
+    source = SourceRecord(
+        source_id=uuid4(), source_type=SourceType.DOCUMENT,
+        canonical_name="Round trip", created_at=NOW,
+    )
+    restored = from_json_value(to_json_value(source), "source_record")
+    assert restored == source
+    assert restored.source_type is SourceType.DOCUMENT
+
+
+def test_envelope_round_trip_preserves_nested_extensions():
+    event = MemoryEvent(
+        event_id=uuid4(), engram_id=uuid4(),
+        event_type=MemoryEventType.REINTERPRETED, timestamp=NOW,
+        actor="test", context={"operation": "review"},
+        extensions={"vendor": {"flags": ["a", "b"]}},
+    )
+    restored = from_envelope(make_envelope(event, "memory_event"))
+    assert restored == event
+    assert restored.extensions["vendor"]["flags"] == ("a", "b")
+
+
+def test_reconstruction_rejects_unknown_fields_and_object_types():
+    with pytest.raises(ValueError, match="Unknown field"):
+        from_json_value({"unexpected": True}, "source_record")
+    with pytest.raises(ValueError, match="Unknown or unsupported"):
+        from_json_value({}, "untrusted.module.Class")
+
+
+def test_envelope_rejects_unsupported_schema_version():
+    with pytest.raises(ValueError, match="Unsupported schema version"):
+        make_envelope({}, "source_record", "99.0")
+
+
+def test_extension_data_is_deeply_immutable():
+    source = SourceRecord(
+        source_id=uuid4(), source_type=SourceType.DOCUMENT,
+        canonical_name="Immutable", created_at=NOW,
+        extensions={"nested": {"values": [1, 2]}},
+    )
+    with pytest.raises(TypeError):
+        source.extensions["new"] = "blocked"
+    with pytest.raises(TypeError):
+        source.extensions["nested"]["new"] = "blocked"
