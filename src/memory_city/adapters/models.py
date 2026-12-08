@@ -15,6 +15,7 @@ class Adapter:
     output_schema: Mapping[str, Any]
     transformation_method: str
     parameters: Mapping[str, Any] = field(default_factory=dict)
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.name.strip() or not self.version.strip():
@@ -22,3 +23,4 @@ class Adapter:
         object.__setattr__(self, "input_schema", freeze_json_object(self.input_schema))
         object.__setattr__(self, "output_schema", freeze_json_object(self.output_schema))
         object.__setattr__(self, "parameters", freeze_json_object(self.parameters))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
