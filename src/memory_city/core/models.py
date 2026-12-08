@@ -22,12 +22,14 @@ class Engram:
     current_version_id: UUID
     status: EngramStatus = EngramStatus.ACTIVE
     tags: tuple[str, ...] = ()
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.created_at, "created_at")
         if not self.schema_version.strip():
             raise ValueError("schema_version cannot be empty")
         object.__setattr__(self, "tags", tuple(self.tags))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -96,11 +98,13 @@ class SourceRelationship:
     relationship_type: SourceRelationshipType
     created_at: datetime
     evidence_reference: str | None = None
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.created_at, "created_at")
         if self.source_id == self.target_source_id:
             raise ValueError("A source cannot have a relationship to itself")
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -116,6 +120,7 @@ class ProvenanceRecord:
     original_reference: str | None = None
     lineage_source_ids: tuple[UUID, ...] = ()
     limitations: tuple[str, ...] = ()
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.acquired_at, "acquired_at")
@@ -124,6 +129,7 @@ class ProvenanceRecord:
             raise ValueError("source_version_id requires source_id")
         object.__setattr__(self, "lineage_source_ids", tuple(self.lineage_source_ids))
         object.__setattr__(self, "limitations", tuple(self.limitations))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -139,6 +145,7 @@ class EvidenceRecord:
     contradicts_engram_ids: tuple[UUID, ...] = ()
     derived_from_evidence_ids: tuple[UUID, ...] = ()
     limitations: tuple[str, ...] = ()
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.collected_at, "collected_at")
@@ -150,6 +157,7 @@ class EvidenceRecord:
         object.__setattr__(self, "contradicts_engram_ids", tuple(self.contradicts_engram_ids))
         object.__setattr__(self, "derived_from_evidence_ids", tuple(self.derived_from_evidence_ids))
         object.__setattr__(self, "limitations", tuple(self.limitations))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -164,6 +172,7 @@ class AccuracyAssessment:
     accuracy_score_type: AccuracyScoreType | None = None
     evidence_ids: tuple[UUID, ...] = ()
     limitations: tuple[str, ...] = ()
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.assessed_at, "assessed_at")
@@ -175,7 +184,9 @@ class AccuracyAssessment:
         if self.verification_status == VerificationStatus.UNKNOWN and self.accuracy_score is not None:
             raise ValueError("Unknown accuracy cannot carry a numerical score")
         object.__setattr__(self, "evidence_ids", tuple(self.evidence_ids))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
         object.__setattr__(self, "limitations", tuple(self.limitations))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -189,6 +200,7 @@ class MemoryEvent:
     input_references: tuple[UUID, ...] = ()
     output_references: tuple[UUID, ...] = ()
     previous_event_id: UUID | None = None
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.timestamp, "timestamp")
@@ -197,6 +209,7 @@ class MemoryEvent:
         object.__setattr__(self, "context", freeze_json_object(self.context))
         object.__setattr__(self, "input_references", tuple(self.input_references))
         object.__setattr__(self, "output_references", tuple(self.output_references))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -212,6 +225,7 @@ class RetrievalResult:
     selected_engram_id: UUID | None = None
     retrieved_version_id: UUID | None = None
     uncertainty: Mapping[str, Any] = field(default_factory=dict)
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.retrieved_at, "retrieved_at")
@@ -227,6 +241,7 @@ class RetrievalResult:
             raise ValueError("selected_engram_id must be included in candidate_engram_ids")
         object.__setattr__(self, "candidate_engram_ids", candidates)
         object.__setattr__(self, "uncertainty", freeze_json_object(self.uncertainty))
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
 
 
 @dataclass(frozen=True)
@@ -238,6 +253,7 @@ class MemoryRelationship:
     created_at: datetime
     evidence_ids: tuple[UUID, ...] = ()
     confidence: float | None = None
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         require_aware_datetime(self.created_at, "created_at")
