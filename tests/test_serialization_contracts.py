@@ -100,8 +100,12 @@ def test_reconstruction_rejects_unknown_fields_and_object_types():
 
 
 def test_envelope_rejects_unsupported_schema_version():
+    source = SourceRecord(
+        source_id=uuid4(), source_type=SourceType.DOCUMENT,
+        canonical_name="Version test", created_at=NOW,
+    )
     with pytest.raises(ValueError, match="Unsupported schema version"):
-        make_envelope({}, "source_record", "99.0")
+        make_envelope(source, "source_record", "99.0")
 
 
 def test_extension_data_is_deeply_immutable():
@@ -114,3 +118,18 @@ def test_extension_data_is_deeply_immutable():
         source.extensions["new"] = "blocked"
     with pytest.raises(TypeError):
         source.extensions["nested"]["new"] = "blocked"
+
+
+
+def test_envelope_rejects_mismatched_object_type():
+    source = SourceRecord(
+        source_id=uuid4(), source_type=SourceType.DOCUMENT,
+        canonical_name="Type mismatch", created_at=NOW,
+    )
+    with pytest.raises(TypeError, match="does not match"):
+        make_envelope(source, "memory_event")
+
+
+def test_generic_json_serialization_rejects_non_finite_numbers():
+    with pytest.raises(ValueError, match="finite"):
+        to_json_value({"score": float("nan")})
