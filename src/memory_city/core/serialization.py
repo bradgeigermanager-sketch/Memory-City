@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, fields, is_dataclass
 from datetime import datetime
 from enum import Enum
+import math
 import types
 import typing
 from typing import Any, get_args, get_origin, get_type_hints
@@ -54,6 +55,8 @@ def to_json_value(value: Any) -> Any:
         return [to_json_value(item) for item in value]
     if is_dataclass(value) and not isinstance(value, type):
         return {_camel_case(item.name): to_json_value(getattr(value, item.name)) for item in fields(value)}
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("JSON numbers must be finite")
     if value is None or isinstance(value, (str, bool, int, float)):
         return value
     raise TypeError(f"Unsupported serialization value: {type(value).__name__}")
@@ -158,6 +161,11 @@ def from_json_value(value: Mapping[str, Any], expected_type: type | str) -> Any:
 
 
 def make_envelope(value: Any, object_type: str, schema_version: str = "3.2") -> SerializationEnvelope:
+    cls = _registry().get(object_type)
+    if cls is None:
+        raise ValueError(f"Unknown or unsupported object type: {object_type!r}")
+    if not isinstance(value, cls):
+        raise TypeError(f"Envelope type {object_type!r} does not match {type(value).__name__}")
     payload = to_json_value(value)
     if not isinstance(payload, dict):
         raise TypeError("Envelope payload must serialize to a JSON object")
