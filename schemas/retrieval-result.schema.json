@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/retrieval-result.schema.json",
+  "title": "RetrievalResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "retrievalId",
+    "query",
+    "candidateEngramIds",
+    "retrievedAt",
+    "retrievalMethod",
+    "modelVersion"
+  ],
+  "properties": {
+    "retrievalId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "query": {
+      "type": "string"
+    },
+    "candidateEngramIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "uniqueItems": true
+    },
+    "selectedEngramId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "retrievedVersionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "retrievedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "retrievalMethod": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modelVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrievalScore": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "retrievalScoreType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "similarity",
+        "distance",
+        "rank",
+        "logit",
+        "probability",
+        "model_specific",
+        null
+      ]
+    },
+    "uncertainty": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "retrievalScore": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "retrievalScore"
+        ]
+      },
+      "then": {
+        "required": [
+          "retrievalScoreType"
+        ],
+        "properties": {
+          "retrievalScoreType": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "distance",
+              "rank",
+              "logit",
+              "probability",
+              "model_specific"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "retrievalScoreType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "retrievalScoreType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "retrievalScore": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "retrievalScoreType": {
+            "const": "probability"
+          }
+        },
+        "required": [
+          "retrievalScoreType"
+        ]
+      },
+      "then": {
+        "properties": {
+          "retrievalScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  ]
+}

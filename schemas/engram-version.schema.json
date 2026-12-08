@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/engram-version.schema.json",
+  "title": "EngramVersion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versionId", "engramId", "versionNumber", "content", "createdAt", "changeReason"],
+  "properties": {
+    "versionId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "versionNumber": {"type": "integer", "minimum": 1},
+    "content": {"type": "object"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "changeReason": {"type": "string", "minLength": 1},
+    "derivedFromVersionId": {"type": ["string", "null"], "format": "uuid"},
+    "extensions": {"type": "object"}
+  }
+}

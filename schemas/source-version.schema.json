@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/source-version.schema.json",
+  "title": "SourceVersion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceVersionId", "sourceId", "capturedAt"],
+  "properties": {
+    "sourceVersionId": {"type": "string", "format": "uuid"},
+    "sourceId": {"type": "string", "format": "uuid"},
+    "capturedAt": {"type": "string", "format": "date-time"},
+    "versionLabel": {"type": ["string", "null"]},
+    "contentUri": {"type": ["string", "null"], "format": "uri"},
+    "contentHash": {"type": ["string", "null"]},
+    "mediaType": {"type": ["string", "null"]},
+    "retrievalStatus": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
+  }
+}

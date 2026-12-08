@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/source-record.schema.json",
+  "title": "SourceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceId", "sourceType", "canonicalName", "createdAt"],
+  "properties": {
+    "sourceId": {"type": "string", "format": "uuid"},
+    "sourceType": {"type": "string", "enum": ["direct_observation", "sensor", "document", "image", "audio", "video", "human_report", "machine_generated", "inference", "reconstruction", "imagined", "dream", "unknown"]},
+    "canonicalName": {"type": "string", "minLength": 1},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "canonicalUri": {"type": ["string", "null"], "format": "uri"},
+    "publisher": {"type": ["string", "null"]},
+    "attribution": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/fsrs-card.schema.json",
+  "title": "FSRSCard",
+  "description": "Scheduler state linked to an Engram; not a truth or accuracy assessment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cardId", "engramId", "schedulerName", "schedulerVersion"],
+  "properties": {
+    "cardId": {"type": "string", "format": "uuid"},
+    "engramId": {"type": "string", "format": "uuid"},
+    "schedulerName": {"type": "string", "minLength": 1},
+    "schedulerVersion": {"type": "string", "minLength": 1},
+    "difficulty": {"type": ["number", "null"], "minimum": 0},
+    "stability": {"type": ["number", "null"], "minimum": 0},
+    "dueAt": {"type": ["string", "null"], "format": "date-time"},
+    "lastReviewedAt": {"type": ["string", "null"], "format": "date-time"},
+    "extensions": {"type": "object"}
+  }
+}

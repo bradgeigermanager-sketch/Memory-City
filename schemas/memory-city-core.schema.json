@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bradgeigermanager-sketch.github.io/Memory-City/schemas/memory-city-core.schema.json",
+  "title": "Memory City Shared Definitions",
+  "$defs": {
+    "UUID": {"type": "string", "format": "uuid"},
+    "DateTime": {"type": "string", "format": "date-time"},
+    "SourceType": {"type": "string", "enum": ["direct_observation", "sensor", "document", "image", "audio", "video", "human_report", "machine_generated", "inference", "reconstruction", "imagined", "dream", "unknown"]},
+    "VerificationStatus": {"type": "string", "enum": ["unknown", "unverified", "partially_verified", "verified", "disputed", "falsified", "not_applicable"]},
+    "AccuracyScoreType": {"type": "string", "enum": ["estimated_probability", "rubric_normalized", "expert_rating_normalized", "empirical_proportion"]},
+    "MemoryEventType": {"type": "string", "enum": ["created", "encoded", "retrieved", "reconstructed", "reinterpreted", "verified", "disputed", "corrected", "consolidated", "reconsolidated", "superseded", "archived"]},
+    "RelationshipType": {"type": "string", "enum": ["supports", "contradicts", "derived_from", "same_event_as", "similar_to", "caused_by", "part_of", "supersedes", "reinterprets", "corroborates", "competes_with"]},
+    "JSONContent": {"type": "object"}
+  }
+}
