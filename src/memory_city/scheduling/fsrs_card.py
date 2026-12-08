@@ -1,8 +1,9 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from uuid import UUID
+from typing import Any, Mapping
 
-from memory_city.core.validation import require_aware_datetime, require_finite_number
+from memory_city.core.validation import freeze_json_object, require_aware_datetime, require_finite_number
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class FSRSCard:
     stability: float | None = None
     due_at: datetime | None = None
     last_reviewed_at: datetime | None = None
+    extensions: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.scheduler_name.strip() or not self.scheduler_version.strip():
@@ -24,6 +26,7 @@ class FSRSCard:
             require_finite_number(value, name)
             if value is not None and value < 0:
                 raise ValueError(f"{name} cannot be negative")
+        object.__setattr__(self, "extensions", freeze_json_object(self.extensions))
         if self.due_at is not None:
             require_aware_datetime(self.due_at, "due_at")
         if self.last_reviewed_at is not None:
