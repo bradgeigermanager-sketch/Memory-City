@@ -1,0 +1,368 @@
+version: 1
+repository: bradgeigermanager-sketch/Memory-City
+title: Memory City
+description: A modular memory-system model spanning chemical and conceptual representations, stages, bridges, feedback loops, failure modes, corrective mechanisms, translation adapters, external integrations, quests and an engine.
+welcome: This portal makes the repository's imported code collection easier to explore without renaming or rewriting its source files. The numbered source filenames are retained for provenance; reader-facing titles are supplied here from inspected module headers and descriptions. The repository's own documentation describes the model as Memory City v3.1 and references v3.2 additions. Treat those as source claims to evaluate, not as independent validation of scientific or software correctness.
+start_here:
+  - README.md
+  - code.md
+  - code.toml
+  - code (1).py
+  - code (11).py
+  - code (14).py
+  - code (17).py
+  - code (45).py
+  - code (57).py
+  - code (77).py
+sections:
+  - id: project-overview
+    title: Project overview and setup
+    include:
+      - README.md
+      - code.md
+      - code.toml
+      - code.txt
+      - code.sh
+      - code.py
+  - id: core-and-chemical
+    title: Core data model and chemical system
+    include:
+      - "code (1).py"
+      - "code (2).py"
+      - "code (3).py"
+      - "code (4).py"
+      - "code (5).py"
+  - id: conceptual-model
+    title: Conceptual memory and metacognition
+    include:
+      - "code (6).py"
+      - "code (7).py"
+      - "code (8).py"
+      - "code (9).py"
+  - id: memory-stages
+    title: Five-stage memory lifecycle
+    include:
+      - "code (10).py"
+      - "code (11).py"
+      - "code (12).py"
+      - "code (13).py"
+      - "code (14).py"
+      - "code (15).py"
+  - id: bridges-and-loops
+    title: Six bridges and four feedback loops
+    include:
+      - "code (16).py"
+      - "code (17).py"
+      - "code (18).py"
+      - "code (19).py"
+      - "code (20).py"
+      - "code (21).py"
+      - "code (22).py"
+      - "code (23).py"
+  - id: glitches-and-fixes
+    title: Failure modes and corrective mechanisms
+    include:
+      - "code (24).py"
+      - "code (25).py"
+      - "code (26).py"
+      - "code (27).py"
+      - "code (28).py"
+      - "code (29).py"
+      - "code (30).py"
+      - "code (31).py"
+      - "code (32).py"
+      - "code (33).py"
+      - "code (34).py"
+      - "code (35).py"
+      - "code (36).py"
+      - "code (37).py"
+      - "code (38).py"
+      - "code (39).py"
+      - "code (40).py"
+      - "code (41).py"
+      - "code (42).py"
+      - "code (43).py"
+  - id: translation-and-adapters
+    title: Translation engine and adapter integrations
+    include:
+      - "code (44).py"
+      - "code (45).py"
+      - "code (46).py"
+      - "code (47).py"
+      - "code (48).py"
+  - id: repository-integration
+    title: External repository connectors and integration glue
+    include:
+      - "code (49).py"
+      - "code (50).py"
+      - "code (51).py"
+      - "code (52).py"
+      - "code (53).py"
+      - "code (54).py"
+      - "code (55).py"
+      - "code (56).py"
+      - "code (57).py"
+  - id: quests
+    title: Scenario quests
+    include:
+      - "code (58).py"
+      - "code (59).py"
+      - "code (60).py"
+      - "code (61).py"
+      - "code (62).py"
+      - "code (63).py"
+      - "code (64).py"
+      - "code (65).py"
+      - "code (66).py"
+  - id: tech-tree-and-engine
+    title: Tech tree, game engine, dashboard and simulator
+    include:
+      - "code (67).py"
+      - "code (68).py"
+      - "code (69).py"
+      - "code (70).py"
+      - "code (71).py"
+      - "code (72).py"
+      - "code (73).py"
+      - "code (74).py"
+      - "code (75).py"
+      - "code (76).py"
+      - "code (77).py"
+overrides:
+  "README.md":
+    category: overview
+    tags: ["start-here"]
+  "code.md":
+    category: architecture-and-user-guide
+    tags: ["version-3.1", "run-instructions", "system-map"]
+  "code.toml":
+    category: project-configuration
+    tags: ["dependencies", "pytest"]
+  "code (1).py":
+    category: core-data-model
+    tags: ["engram", "types", "memory"]
+  "code (3).py":
+    category: chemical-component
+    tags: ["synapse", "plasticity"]
+  "code (4).py":
+    category: chemical-component
+    tags: ["modulators", "dopamine", "cortisol"]
+  "code (5).py":
+    category: chemical-component
+    tags: ["neural-structures"]
+  "code (7).py":
+    category: conceptual-component
+    tags: ["memory-types"]
+  "code (8).py":
+    category: conceptual-component
+    tags: ["narrative", "schema"]
+  "code (9).py":
+    category: conceptual-component
+    tags: ["metacognition", "source-checking"]
+  "code (11).py":
+    category: lifecycle-stage
+    tags: ["stage-1", "intake"]
+  "code (12).py":
+    category: lifecycle-stage
+    tags: ["stage-2", "workbench"]
+  "code (13).py":
+    category: lifecycle-stage
+    tags: ["stage-3", "welding"]
+  "code (14).py":
+    category: lifecycle-stage
+    tags: ["stage-4", "transfer", "fsrs"]
+  "code (15).py":
+    category: lifecycle-stage
+    tags: ["stage-5", "retrieval", "reassembly"]
+  "code (17).py":
+    category: bridge-system
+    tags: ["six-bridges", "translation"]
+  "code (19).py":
+    category: feedback-loop
+    tags: ["dopamine"]
+  "code (20).py":
+    category: feedback-loop
+    tags: ["stress"]
+  "code (21).py":
+    category: feedback-loop
+    tags: ["emotion"]
+  "code (22).py":
+    category: feedback-loop
+    tags: ["source"]
+  "code (23).py":
+    category: feedback-loop
+    tags: ["loop-interactions"]
+  "code (25).py":
+    category: failure-mode
+    tags: ["creativity-tradeoff"]
+  "code (26).py":
+    category: failure-mode
+    tags: ["misinformation", "false-memory"]
+  "code (27).py":
+    category: failure-mode
+    tags: ["collective-memory"]
+  "code (28).py":
+    category: failure-mode
+    tags: ["suggestibility"]
+  "code (29).py":
+    category: failure-mode
+    tags: ["aging", "pattern-separation"]
+  "code (30).py":
+    category: failure-mode
+    tags: ["disorders", "confabulation"]
+  "code (31).py":
+    category: failure-mode
+    tags: ["sleep", "mood"]
+  "code (33).py":
+    category: corrective-mechanism
+    tags: ["fixes", "adapter-retraining"]
+  "code (45).py":
+    category: translation-engine
+    tags: ["adapters", "round-trip-fidelity"]
+  "code (46).py":
+    category: translation-training
+    tags: ["lora", "peft"]
+  "code (47).py":
+    category: translation-integration
+    tags: ["hugging-face", "transformers"]
+  "code (48).py":
+    category: translation-integration
+    tags: ["adapterhub"]
+  "code (50).py":
+    category: repository-registry
+    tags: ["connectors", "external-systems"]
+  "code (51).py":
+    category: integration-component
+    tags: ["glue-converters"]
+  "code (57).py":
+    category: unified-engine
+    tags: ["quests", "orchestration"]
+  "code (59).py":
+    category: scenario-quest
+    tags: ["quest-1", "birthday"]
+  "code (60).py":
+    category: scenario-quest
+    tags: ["quest-2", "prospective-memory"]
+  "code (61).py":
+    category: scenario-quest
+    tags: ["quest-3", "exam", "spaced-repetition"]
+  "code (62).py":
+    category: scenario-quest
+    tags: ["quest-4", "trauma"]
+  "code (63).py":
+    category: scenario-quest
+    tags: ["quest-5", "collective-memory"]
+  "code (64).py":
+    category: scenario-quest
+    tags: ["quest-6", "aging"]
+  "code (65).py":
+    category: scenario-quest
+    tags: ["quest-7", "child-witness"]
+  "code (66).py":
+    category: scenario-quest
+    tags: ["quest-8", "deepfake"]
+  "code (70).py":
+    category: progression-system
+    tags: ["tech-tree"]
+  "code (72).py":
+    category: application-engine
+    tags: ["game-loop", "orchestration"]
+  "code (73).py":
+    category: visualization
+    tags: ["dashboard"]
+  "code (74).py":
+    category: simulation
+    tags: ["simulation", "fsrs"]
+  "code (77).py":
+    category: test-suite
+    tags: ["integration-tests", "pytest"]
+titles:
+  "README.md": "Memory City — Repository Introduction"
+  "code.md": "Memory City v3.1 — Model, Run Instructions and Component Map"
+  "code.toml": "Project Configuration and Dependencies"
+  "code.txt": "Build and Assembly Plan"
+  "code.sh": "Quick Smoke-Test Commands"
+  "code.py": "Memory City Package Version"
+  "code (1).py": "Core Types and Engram Data Model"
+  "code (2).py": "Chemical System Package Interface"
+  "code (3).py": "Synapse Model and Plasticity"
+  "code (4).py": "Chemical Modulators — Dopamine and Cortisol"
+  "code (5).py": "Neural Structures — Hippocampus and Prefrontal Cortex"
+  "code (6).py": "Conceptual System Package Interface"
+  "code (7).py": "Memory Type Classification"
+  "code (8).py": "Narrative Schema and Identity"
+  "code (9).py": "Metacognition and Source Inspection"
+  "code (10).py": "Five-Stage Lifecycle Package Interface"
+  "code (11).py": "Stage 1 — Intake and Attention Gate"
+  "code (12).py": "Stage 2 — Working-Memory Workbench"
+  "code (13).py": "Stage 3 — Synaptic Welding and Encoding"
+  "code (14).py": "Stage 4 — Transfer and Consolidation"
+  "code (15).py": "Stage 5 — Retrieval and Reassembly"
+  "code (16).py": "Six-Bridges Package Interface"
+  "code (17).py": "Six Bridges — Chemical-to-Conceptual Translation"
+  "code (18).py": "Feedback-Loops Package Interface"
+  "code (19).py": "Loop 1 — Dopamine and Learning from Surprise"
+  "code (20).py": "Loop 2 — Stress and Adaptive Attention"
+  "code (21).py": "Loop 3 — Emotion and Memory Prioritization"
+  "code (22).py": "Loop 4 — Source Monitoring"
+  "code (23).py": "Feedback-Loop Interactions"
+  "code (24).py": "Failure-Mode Package Interface"
+  "code (25).py": "Glitch 1 — Creativity Tradeoff"
+  "code (26).py": "Glitch 2 — Misinformation and Social Suggestion"
+  "code (27).py": "Glitch 3 — Collective and Flashbulb Memory"
+  "code (28).py": "Glitch 4 — Suggestibility"
+  "code (29).py": "Glitch 5 — Aging and Pattern Separation"
+  "code (30).py": "Glitch 6 — Confabulation and Intrusion"
+  "code (31).py": "Glitch 7 — Sleep, Mood and Language Effects"
+  "code (32).py": "Corrective-Mechanism Package Interface"
+  "code (33).py": "Corrective Mechanisms — Consolidated Fixes"
+  "code (34).py": "Legacy Failure-Mode Package Interface"
+  "code (35).py": "Legacy Glitch 1 — Creativity Tradeoff"
+  "code (36).py": "Legacy Glitch 2 — Misinformation"
+  "code (37).py": "Legacy Glitch 3 — Collective Memory"
+  "code (38).py": "Legacy Glitch 4 — Suggestibility"
+  "code (39).py": "Legacy Glitch 5 — Aging"
+  "code (40).py": "Legacy Glitch 6 — Disorders and Confabulation"
+  "code (41).py": "Legacy Glitch 7 — Sleep and Mood"
+  "code (42).py": "Legacy Corrective-Mechanism Package Interface"
+  "code (43).py": "Corrective Mechanisms — Consolidated Module"
+  "code (44).py": "Translation System Package Interface"
+  "code (45).py": "Translation Engine and Adapter Registry"
+  "code (46).py": "Train a LoRA Adapter for a Bridge"
+  "code (47).py": "Hugging Face Translation Integration"
+  "code (48).py": "AdapterHub Pretrained Adapter Loader"
+  "code (49).py": "Repository Integration Package Interface"
+  "code (50).py": "External Repository Connector Registry"
+  "code (51).py": "Cross-Repository Glue Converters"
+  "code (52).py": "FSRS-to-MINERVA Integration"
+  "code (53).py": "CogMem-to-BeliefSim Integration"
+  "code (54).py": "MINERVA-to-BeliefSim Integration"
+  "code (55).py": "FSRS-to-Translation Integration"
+  "code (56).py": "Collective-Memory Integration Model"
+  "code (57).py": "Unified Memory Engine"
+  "code (58).py": "Quest Package Interface"
+  "code (59).py": "Quest 1 — Birthday Memory Scenario"
+  "code (60).py": "Quest 2 — Prospective Memory and Lost Keys"
+  "code (61).py": "Quest 3 — Exam Preparation and Spaced Repetition"
+  "code (62).py": "Quest 4 — Trauma and Intrusive Recall"
+  "code (63).py": "Quest 5 — Collective Memory and Shared Error"
+  "code (64).py": "Quest 6 — Aging and Eyewitness Reliability"
+  "code (65).py": "Quest 7 — Child Witness Interviewing"
+  "code (66).py": "Quest 8 — AI Deepfake and False Memory"
+  "code (67).py": "Adapter Training Logic Fragment — Review Required"
+  "code (68).py": "Legacy Adapter Training Workaround — Review Required"
+  "code (69).py": "Technology-Tree Package Interface"
+  "code (70).py": "Technology Tree and Progression Rules"
+  "code (71).py": "Application Engine Package Interface"
+  "code (72).py": "Game Loop and Application Entry Point"
+  "code (73).py": "Two-City Dashboard"
+  "code (74).py": "Memory Simulation Runner"
+  "code (75).py": "Run All Quests — Main Script"
+  "code (76).py": "Test Placeholder — Review Required"
+  "code (77).py": "Integration Test Suite"
+exclude:
+  - "**/.env"
+  - "**/*.pem"
+  - "**/*.key"
+  - "**/*credentials*"
+  - "**/*secret*"
